@@ -1,0 +1,6 @@
+{
+  "namespace": "Google.FirebaseMessaging",
+  "module": "Google Firebase Messaging",
+  "root": "/v1",
+  "spelling": {"verb": ":"}
+}

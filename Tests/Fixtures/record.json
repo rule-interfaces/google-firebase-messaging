@@ -1,0 +1,93 @@
+{
+  "calls": {
+    "DELETE /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "project(_:).registration(_:).topicSubscription(_:).delete",
+    "GET /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions": "project(_:).registration(_:).topicSubscriptions.list",
+    "GET /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "project(_:).registration(_:).topicSubscription(_:).get",
+    "PATCH /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "project(_:).registration(_:).topicSubscription(_:).update",
+    "POST /v1/projects/{project_id}/messages:send": "project(_:).messages.send",
+    "POST /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions": "project(_:).registration(_:).topicSubscriptions.create"
+  },
+  "cases": {
+    "Google.FirebaseMessaging.AndroidConfig.Priority": {
+      "HIGH": "high",
+      "NORMAL": "normal"
+    },
+    "Google.FirebaseMessaging.AndroidNotification.NotificationPriority": {
+      "PRIORITY_DEFAULT": "priorityDefault",
+      "PRIORITY_HIGH": "priorityHigh",
+      "PRIORITY_LOW": "priorityLow",
+      "PRIORITY_MAX": "priorityMax",
+      "PRIORITY_MIN": "priorityMin",
+      "PRIORITY_UNSPECIFIED": "priorityUnspecified"
+    },
+    "Google.FirebaseMessaging.AndroidNotification.Proxy": {
+      "ALLOW": "allow",
+      "DENY": "deny",
+      "IF_PRIORITY_LOWERED": "ifPriorityLowered",
+      "PROXY_UNSPECIFIED": "proxyUnspecified"
+    },
+    "Google.FirebaseMessaging.AndroidNotification.Visibility": {
+      "PRIVATE": "private",
+      "PUBLIC": "public",
+      "SECRET": "secret",
+      "VISIBILITY_UNSPECIFIED": "visibilityUnspecified"
+    },
+    "Google.FirebaseMessaging.AndroidNotificationV2.NotificationPriority": {
+      "PRIORITY_DEFAULT": "priorityDefault",
+      "PRIORITY_HIGH": "priorityHigh",
+      "PRIORITY_LOW": "priorityLow",
+      "PRIORITY_MAX": "priorityMax",
+      "PRIORITY_MIN": "priorityMin",
+      "PRIORITY_UNSPECIFIED": "priorityUnspecified"
+    },
+    "Google.FirebaseMessaging.AndroidNotificationV2.Visibility": {
+      "PRIVATE": "private",
+      "PUBLIC": "public",
+      "SECRET": "secret",
+      "VISIBILITY_UNSPECIFIED": "visibilityUnspecified"
+    }
+  },
+  "nested": [
+    "Google.FirebaseMessaging.API.Projects.Messages.Request.Send",
+    "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.Create",
+    "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.CreateQuery",
+    "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.DeleteQuery",
+    "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.ListQuery",
+    "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.Update",
+    "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.UpdateQuery",
+    "Google.FirebaseMessaging.AndroidConfig.Priority",
+    "Google.FirebaseMessaging.AndroidNotification.NotificationPriority",
+    "Google.FirebaseMessaging.AndroidNotification.Proxy",
+    "Google.FirebaseMessaging.AndroidNotification.Visibility",
+    "Google.FirebaseMessaging.AndroidNotificationV2.NotificationPriority",
+    "Google.FirebaseMessaging.AndroidNotificationV2.Visibility"
+  ],
+  "operations": {
+    "DELETE /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "projects.registrations.topicSubscriptions.delete(projectId:registrationId:topicSubscriptionId:_:)",
+    "GET /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions": "projects.registrations.topicSubscriptions.list(projectId:registrationId:_:)",
+    "GET /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "projects.registrations.topicSubscriptions.get(projectId:registrationId:topicSubscriptionId:)",
+    "PATCH /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "projects.registrations.topicSubscriptions.update(projectId:registrationId:topicSubscriptionId:_:_:)",
+    "POST /v1/projects/{project_id}/messages:send": "projects.messages.send(projectId:_:)",
+    "POST /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions": "projects.registrations.topicSubscriptions.create(projectId:registrationId:_:_:)"
+  },
+  "types": {
+    "AndroidConfig": "AndroidConfig",
+    "AndroidConfigV2": "AndroidConfigV2",
+    "AndroidFcmOptions": "AndroidFcmOptions",
+    "AndroidNotification": "AndroidNotification",
+    "AndroidNotificationV2": "AndroidNotificationV2",
+    "AndroidRemoteNotification": "AndroidRemoteNotification",
+    "ApnsConfig": "ApnsConfig",
+    "ApnsFcmOptions": "ApnsFcmOptions",
+    "Color": "Color",
+    "FcmOptions": "FcmOptions",
+    "GoogleFirebaseFcmV1AndroidNotificationV2LightSettings": "GoogleFirebaseFcmV1AndroidNotificationV2LightSettings",
+    "LightSettings": "LightSettings",
+    "ListTopicSubscriptionsResponse": "ListTopicSubscriptionsResponse",
+    "Message": "Message",
+    "Notification": "Notification",
+    "TopicSubscription": "TopicSubscription",
+    "WebpushConfig": "WebpushConfig",
+    "WebpushFcmOptions": "WebpushFcmOptions"
+  }
+}
