@@ -30,7 +30,12 @@ extension GoogleFirebaseMessagingContracts.API.Projects.Registrations {
                 _ query: GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.CreateQuery,
                 _ request: GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.Create
             ) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.TopicSubscription
-            func get(projectId: String, registrationId: String, topicSubscriptionId: String) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.TopicSubscription
+            func get(
+                projectId: String,
+                registrationId: String,
+                topicSubscriptionId: String,
+                _ query: GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.GetQuery
+            ) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.TopicSubscription
             func update(
                 projectId: String,
                 registrationId: String,
@@ -87,6 +92,7 @@ extension GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubsc
         \.registrationId
         "topicSubscriptions"
         \.topicSubscriptionId
+        HTTP.Query.form(GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.GetQuery.self)
     }
 }
 
@@ -130,10 +136,12 @@ extension GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubsc
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -143,9 +151,11 @@ extension GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubsc
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("topicName")
         public var topicName: String?
+        public var fields: String?
 
-        public init(topicName: String? = nil) {
+        public init(topicName: String? = nil, fields: String? = nil) {
             self.topicName = topicName
+            self.fields = fields
         }
     }
 }
@@ -169,12 +179,25 @@ extension GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubsc
 
 extension GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("allowMissing")
         public var allowMissing: Bool?
+        public var fields: String?
 
-        public init(allowMissing: Bool? = nil) {
+        public init(allowMissing: Bool? = nil, fields: String? = nil) {
             self.allowMissing = allowMissing
+            self.fields = fields
         }
     }
 }

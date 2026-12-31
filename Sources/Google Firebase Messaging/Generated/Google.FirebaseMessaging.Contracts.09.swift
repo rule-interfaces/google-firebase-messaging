@@ -12,7 +12,11 @@ extension Google.FirebaseMessaging.Path.Project {
 }
 
 extension Google.FirebaseMessaging.Path.Project.Messages {
-    public func send(message: Google.FirebaseMessaging.Message, validateOnly: Bool? = nil) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.Message {
-        try await self.contract.projects.messages.send(projectId: self.projectId, GoogleFirebaseMessagingContracts.API.Projects.Messages.Request.Send(message: message, validateOnly: validateOnly))
+    public func send(message: Google.FirebaseMessaging.Message, fields: String? = nil, validateOnly: Bool? = nil) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.Message {
+        try await self.contract.projects.messages.send(
+            projectId: self.projectId,
+            GoogleFirebaseMessagingContracts.API.Projects.Messages.Request.SendQuery(fields: fields),
+            GoogleFirebaseMessagingContracts.API.Projects.Messages.Request.Send(message: message, validateOnly: validateOnly)
+        )
     }
 }

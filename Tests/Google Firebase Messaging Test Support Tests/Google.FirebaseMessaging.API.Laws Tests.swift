@@ -6,14 +6,14 @@ import Testing
 
 extension `Google.FirebaseMessaging.API.Laws Tests` {
     static let calls: [(call: Google.FirebaseMessaging.API.Call, method: HTTP.Method, target: String)] = [
-        (.projects(.messages(.send(.init(projectId: "p", .init(message: .init(topic: "news")))))), .post, "/v1/projects/p/messages:send"),
+        (.projects(.messages(.send(.init(projectId: "p", .init(), .init(message: .init(topic: "news")))))), .post, "/v1/projects/p/messages:send"),
         (
             .projects(.registrations(.topicSubscriptions(.list(.init(projectId: "p", registrationId: "r", .init(pageSize: 2)))))),
             .get,
             "/v1/projects/p/registrations/r/topicSubscriptions?pageSize=2"
         ),
         (
-            .projects(.registrations(.topicSubscriptions(.get(.init(projectId: "p", registrationId: "r", topicSubscriptionId: "t"))))),
+            .projects(.registrations(.topicSubscriptions(.get(.init(projectId: "p", registrationId: "r", topicSubscriptionId: "t", .init()))))),
             .get,
             "/v1/projects/p/registrations/r/topicSubscriptions/t"
         ),

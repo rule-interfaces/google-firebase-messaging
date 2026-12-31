@@ -13,11 +13,15 @@ extension Google.FirebaseMessaging.Path.Project.Registration {
 }
 
 extension Google.FirebaseMessaging.Path.Project.Registration.TopicSubscriptions {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.ListTopicSubscriptionsResponse {
+    public func list(
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.ListTopicSubscriptionsResponse {
         try await self.contract.projects.registrations.topicSubscriptions.list(
             projectId: self.projectId,
             registrationId: self.registrationId,
-            GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+            GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 

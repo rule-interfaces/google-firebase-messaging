@@ -1,4 +1,6 @@
+public import Coder
 public import Google_FirebaseMessaging_Types
+public import IETF_RFC_3339
 
 extension Google.FirebaseMessaging.Path.Project.Registration {
     public struct TopicSubscription: Sendable {
@@ -16,20 +18,28 @@ extension Google.FirebaseMessaging.Path.Project.Registration {
 }
 
 extension Google.FirebaseMessaging.Path.Project.Registration.TopicSubscription {
-    public func get() async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.TopicSubscription {
-        try await self.contract.projects.registrations.topicSubscriptions.get(projectId: self.projectId, registrationId: self.registrationId, topicSubscriptionId: self.topicSubscriptionId)
+    public func get(fields: String? = nil) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.TopicSubscription {
+        try await self.contract.projects.registrations.topicSubscriptions.get(
+            projectId: self.projectId,
+            registrationId: self.registrationId,
+            topicSubscriptionId: self.topicSubscriptionId,
+            GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.GetQuery(fields: fields)
+        )
     }
 
     public func update(
-        _ query: GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.UpdateQuery,
-        _ request: GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.Update
+        allowMissing: Bool? = nil,
+        fields: String? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        name: String? = nil,
+        topicName: String? = nil
     ) async throws(Google.FirebaseMessaging.Failure) -> Google.FirebaseMessaging.TopicSubscription {
         try await self.contract.projects.registrations.topicSubscriptions.update(
             projectId: self.projectId,
             registrationId: self.registrationId,
             topicSubscriptionId: self.topicSubscriptionId,
-            query,
-            request
+            GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.UpdateQuery(allowMissing: allowMissing, fields: fields),
+            GoogleFirebaseMessagingContracts.API.Projects.Registrations.TopicSubscriptions.Request.Update(createTime: createTime, name: name, topicName: topicName)
         )
     }
 

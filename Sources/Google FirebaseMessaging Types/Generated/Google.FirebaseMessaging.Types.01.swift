@@ -20,6 +20,7 @@ extension Google.FirebaseMessaging {
         public var topic: String?
         public var webpush: Google.FirebaseMessaging.WebpushConfig?
 
+        @inline(never)
         public init(
             android: Google.FirebaseMessaging.AndroidConfig? = nil,
             androidV2: Google.FirebaseMessaging.AndroidConfigV2? = nil,

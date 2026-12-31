@@ -49,9 +49,11 @@
   },
   "nested": [
     "Google.FirebaseMessaging.API.Projects.Messages.Request.Send",
+    "Google.FirebaseMessaging.API.Projects.Messages.Request.SendQuery",
     "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.Create",
     "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.CreateQuery",
     "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.DeleteQuery",
+    "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.GetQuery",
     "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.ListQuery",
     "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.Update",
     "Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Request.UpdateQuery",
@@ -65,9 +67,9 @@
   "operations": {
     "DELETE /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "projects.registrations.topicSubscriptions.delete(projectId:registrationId:topicSubscriptionId:_:)",
     "GET /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions": "projects.registrations.topicSubscriptions.list(projectId:registrationId:_:)",
-    "GET /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "projects.registrations.topicSubscriptions.get(projectId:registrationId:topicSubscriptionId:)",
+    "GET /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "projects.registrations.topicSubscriptions.get(projectId:registrationId:topicSubscriptionId:_:)",
     "PATCH /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions/{topicSubscription_id}": "projects.registrations.topicSubscriptions.update(projectId:registrationId:topicSubscriptionId:_:_:)",
-    "POST /v1/projects/{project_id}/messages:send": "projects.messages.send(projectId:_:)",
+    "POST /v1/projects/{project_id}/messages:send": "projects.messages.send(projectId:_:_:)",
     "POST /v1/projects/{project_id}/registrations/{registration_id}/topicSubscriptions": "projects.registrations.topicSubscriptions.create(projectId:registrationId:_:_:)"
   },
   "types": {
