@@ -23,7 +23,7 @@ import Testing
         )
         let again = try Google.FirebaseMessaging.Message.coder.parse(json: try Google.FirebaseMessaging.Message.coder.json(message))
         #expect(again == message)
-        let bytes = #"{"android":{"priority":"SOONER"}}"#.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: #"{"android":{"priority":"SOONER"}}"#)
         #expect(try Google.FirebaseMessaging.Message.coder.parse(bytes.span).android?.priority == .other("SOONER"))
     }
 }

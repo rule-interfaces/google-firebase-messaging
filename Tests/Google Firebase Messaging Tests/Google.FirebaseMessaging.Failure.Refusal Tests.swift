@@ -11,7 +11,7 @@ extension `Google.FirebaseMessaging.Failure.Refusal Tests` {
     static func answering(_ status: HTTP.Status, _ body: String) -> Google.FirebaseMessaging.Path.Project {
         Google.FirebaseMessaging.Path(
             Google.FirebaseMessaging.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
         .project("p")

@@ -21,7 +21,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"name":"projects/p/messages/1"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"name":"projects/p/messages/1"}"#))
             }
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             let client = try Google.FirebaseMessaging.client(access: access, over: network)
@@ -36,7 +36,7 @@
             #expect(request.target.reference == "https://fcm.googleapis.com/v1/projects/p/messages:send")
             #expect(request.headers[.authorization].map(\.text) == ["Bearer invented"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"message":{"topic":"news"}}"#)
+            #expect(String(decoding: request.content ?? [], as: UTF8.self) == #"{"message":{"topic":"news"}}"#)
         }
     }
 #endif
