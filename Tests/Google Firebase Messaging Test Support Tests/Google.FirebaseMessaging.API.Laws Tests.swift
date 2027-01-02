@@ -31,3 +31,13 @@ extension `Google.FirebaseMessaging.API.Laws Tests` {
         #expect(try Google.FirebaseMessaging.API.Laws.reads(call))
     }
 }
+
+extension `Google.FirebaseMessaging.API.Laws Tests` {
+    @Test
+    func `a call of each nested interface is read back by its own router`() throws {
+        #expect(try Google.FirebaseMessaging.API.Projects.Laws.reads(.messages(.send(.init(projectId: "p", .init(), .init(message: .init(topic: "news")))))))
+        #expect(try Google.FirebaseMessaging.API.Projects.Messages.Laws.reads(.send(.init(projectId: "p", .init(), .init(message: .init(topic: "news"))))))
+        #expect(try Google.FirebaseMessaging.API.Projects.Registrations.Laws.reads(.topicSubscriptions(.list(.init(projectId: "p", registrationId: "r", .init())))))
+        #expect(try Google.FirebaseMessaging.API.Projects.Registrations.TopicSubscriptions.Laws.reads(.list(.init(projectId: "p", registrationId: "r", .init()))))
+    }
+}
