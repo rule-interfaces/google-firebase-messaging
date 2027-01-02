@@ -39,6 +39,23 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+The client takes an access token. A server signs in with the key file of a service account, through the product `Google Identity Service` (trait `Service`); `http` is an `HTTP.Client`, and the session asks for a new token before the old one ends, so ask it for `access()` before each use:
+
+```swift
+let account = try Google.Identity.Service.Account(file: file)
+let session = Google.Identity.Service.Session(
+    account,
+    scope: "https://www.googleapis.com/auth/firebase.messaging",
+    over: Google.Identity.Tokens(over: Google.Identity.client(over: http)),
+    clock: Clock.Wall { Time.Instant.realtime() }
+)
+let messaging = Google.FirebaseMessaging.API(over: try Google.FirebaseMessaging.client(access: try await session.access(), over: http))
+```
+
+`swift run --traits Generator "Google Firebase Messaging Generator" generate` writes the files again, and `coverage` in its place lists what is missing.
+
 ## Products
 
 - `Google Firebase Messaging` (library)
@@ -152,18 +169,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Left out
 
-- Signing in: the client takes an access token, and [google-identity](https://github.com/rule-interfaces/google-identity) gives one. A server signs in with the key file of a service account, through the product `Google Identity Service` (trait `Service`); `http` is an `HTTP.Client`, and the session asks for a new token before the old one ends, so ask it for `access()` before each use:
-
-  ```swift
-  let account = try Google.Identity.Service.Account(file: file)
-  let session = Google.Identity.Service.Session(
-      account,
-      scope: "https://www.googleapis.com/auth/firebase.messaging",
-      over: Google.Identity.Tokens(over: Google.Identity.client(over: http)),
-      clock: Clock.Wall { Time.Instant.realtime() }
-  )
-  let messaging = Google.FirebaseMessaging.API(over: try Google.FirebaseMessaging.client(access: try await session.access(), over: http))
-  ```
+- Signing in: the client takes an access token, and [google-identity](https://github.com/rule-interfaces/google-identity) gives one.
 - Messages that no operation takes or gives: the types give only those that a request or a reply holds.
 
 ## Notice
@@ -171,5 +177,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 This package is independent of Google: it is not made, checked or endorsed by the company.
 
 The files in the `Generated` folders are written by [rule-codes/openapi](https://github.com/rule-codes/openapi) from `Tests/Fixtures/openapi.json`, which [rule-codes/google-discovery](https://github.com/rule-codes/google-discovery) makes from Google's own description of the API. That description, `Tests/Fixtures/discovery.json`, is [`discoveries/fcm.v1.json`](https://github.com/googleapis/discovery-artifact-manager/blob/master/discoveries/fcm.v1.json) of googleapis/discovery-artifact-manager, unchanged by us. The weekly update copies it again, so the history of the file says when its copy was made. It keeps its own licence, Apache 2.0 (`Tests/Fixtures/LICENSE`); the AGPL and the commercial licence cover only what we add.
-
-`swift run --traits Generator "Google Firebase Messaging Generator" generate` writes the files again, and `coverage` in its place lists what is missing.
